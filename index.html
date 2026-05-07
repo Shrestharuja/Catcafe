@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whisker & Bloom Cat Café</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fff7f1;
+      color: #4b2e2e;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(74, 39, 39, 0.45), rgba(74, 39, 39, 0.45)),
+        url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      background: rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd6e8;
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .hero-box {
+      max-width: 850px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero h1 {
+      font-size: 72px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      background: #ffb6d5;
+      color: #4b2e2e;
+      padding: 15px 35px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-5px);
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: #7b3f4c;
+    }
+
+    .subtitle {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 50px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .about-text h2 {
+      font-size: 38px;
+      margin-bottom: 20px;
+      color: #7b3f4c;
+    }
+
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      color: #7b3f4c;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .card p {
+      line-height: 1.6;
+    }
+
+    .menu {
+      background: #ffe8f0;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .menu-item {
+      background: #fff;
+      padding: 25px;
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .menu-item h3 {
+      color: #7b3f4c;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-weight: 800;
+      color: #b05a73;
+      font-size: 20px;
+    }
+
+    .cats {
+      background: #fff7f1;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .cat-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .cat-card:hover {
+      transform: scale(1.04);
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .cat-info {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .cat-info h3 {
+      color: #7b3f4c;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .visit {
+      background:
+        linear-gradient(rgba(123, 63, 76, 0.75), rgba(123, 63, 76, 0.75)),
+        url("https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+    }
+
+    .visit h2 {
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .visit p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .booking-box {
+      background: white;
+      color: #4b2e2e;
+      max-width: 700px;
+      margin: 40px auto 0;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .booking-box input,
+    .booking-box select,
+    .booking-box textarea {
+      width: 100%;
+      padding: 15px;
+      margin: 12px 0;
+      border: 2px solid #ffd6e8;
+      border-radius: 15px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .booking-box button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      background: #ffb6d5;
+      color: #4b2e2e;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .booking-box button:hover {
+      background: #7b3f4c;
+      color: white;
+    }
+
+    .gallery {
+      background: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 22px;
+      transition: 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #4b2e2e;
+      color: white;
+      text-align: center;
+      padding: 35px;
+      font-size: 16px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 8px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">🐾 Whisker & Bloom</div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#cats">Cats</a>
+        <a href="#visit">Visit</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-box">
+        <h1>Whisker & Bloom Cat Café</h1>
+        <p>A cozy pink café where warm coffee, soft pastries, and adorable cats make your day feel magical.</p>
+        <a href="#visit" class="btn">Book a Cozy Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80" alt="Cute cat">
+
+      <div class="about-text">
+        <h2>A Café Made for Comfort</h2>
+        <p>Whisker & Bloom is a dreamy cat café designed for people who love quiet moments, cute cats, and aesthetic coffee dates.</p>
+        <p>You can study, relax, take pictures, sip your favorite drink, and spend peaceful time with our friendly café cats.</p>
+        <p>Our goal is to create a soft, safe, and beautiful space where every guest leaves happier than they came.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title">Why People Love Us</h2>
+    <p class="subtitle">A soft café experience with cats, comfort, and cozy memories.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>☕ Cozy Drinks</h3>
+        <p>Warm lattes, iced coffees, floral teas, and sweet seasonal drinks.</p>
+      </div>
+
+      <div class="card">
+        <h3>🐱 Friendly Cats</h3>
+        <p>Meet gentle, playful, and cuddly cats in a calm café space.</p>
+      </div>
+
+      <div class="card">
+        <h3>📸 Aesthetic Corners</h3>
+        <p>Perfect spots for cute photos, study sessions, and peaceful hangouts.</p>
+      </div>
+
+      <div class="card">
+        <h3>🍰 Sweet Treats</h3>
+        <p>Soft cakes, cookies, croissants, and desserts made with love.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2 class="title">Our Cute Menu</h2>
+    <p class="subtitle">Every drink is made to feel warm, pretty, and comforting.</p>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div>
+          <h3>Pink Velvet Latte</h3>
+          <p>Sweet strawberry milk latte</p>
+        </div>
+        <div class="price">$5.50</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Caramel Catpuccino</h3>
+          <p>Caramel cappuccino with foam art</p>
+        </div>
+        <div class="price">$4.75</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Vanilla Cloud Tea</h3>
+          <p>Soft vanilla milk tea</p>
+        </div>
+        <div class="price">$4.25</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Meow Macarons</h3>
+          <p>Colorful mini macarons</p>
+        </div>
+        <div class="price">$6.00</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Kitty Croissant</h3>
+          <p>Buttery warm croissant</p>
+        </div>
+        <div class="price">$3.75</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Bloom Berry Cake</h3>
+          <p>Berry cream cake slice</p>
+        </div>
+        <div class="price">$5.25</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats" id="cats">
+    <h2 class="title">Meet Our Cats</h2>
+    <p class="subtitle">Each cat has their own personality and favorite cozy corner.</p>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=80" alt="Cat Luna">
+        <div class="cat-info">
+          <h3>Luna</h3>
+          <p>Sweet, sleepy, and loves soft blankets.</p>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=800&q=80" alt="Cat Mochi">
+        <div class="cat-info">
+          <h3>Mochi</h3>
+          <p>Playful, curious, and always near snacks.</p>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80" alt="Cat Nala">
+        <div class="cat-info">
+          <h3>Nala</h3>
+          <p>Elegant, calm, and loves window seats.</p>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80" alt="Cat Bean">
+        <div class="cat-info">
+          <h3>Bean</h3>
+          <p>Tiny, silly, and full of energy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2 class="title">Café Moments</h2>
+    <p class="subtitle">Soft lights, cozy tables, pretty drinks, and cats everywhere.</p>
+
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Coffee">
+      <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=800&q=80" alt="Cat">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe">
+      <img src="https://images.unsplash.com/photo-1494256997604-768d1f608cac?auto=format&fit=crop&w=800&q=80" alt="Cat">
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <h2>Plan Your Visit</h2>
+    <p>Reserve your cozy cat café moment. Come alone, with friends, or for a cute study date.</p>
+
+    <div class="booking-box">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <select>
+        <option>Select Visit Time</option>
+        <option>Morning: 10 AM - 12 PM</option>
+        <option>Afternoon: 1 PM - 3 PM</option>
+        <option>Evening: 4 PM - 6 PM</option>
+      </select>
+      <textarea rows="4" placeholder="Any special request?"></textarea>
+      <button onclick="bookVisit()">Reserve My Visit</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>🐾 Whisker & Bloom Cat Café | Cozy Coffee, Cute Cats, Sweet Memories</p>
+  </footer>
+
+  <script>
+    function bookVisit() {
+      alert("Thank you! Your cozy cat café visit has been requested 🐾☕");
+    }
+  </script>
+
+</body>
+</html>
